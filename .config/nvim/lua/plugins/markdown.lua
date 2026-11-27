@@ -110,10 +110,10 @@ return {
 	-- 	},
 	-- },
 	{
-		-- dir = "~/git/omat/zk-tool",
-		"nuhakala/zk-nvim",
+		dir = "~/git/omat/zk-tool",
+		-- url = "git@github.com:nuhakala/zk-tool.git",
 		dependencies = { "nvim-telescope/telescope.nvim" },
-		build = "cargo build --release",
+		build = "cargo install --path .", -- Warning: installs the binary into path
 		-- Only load when nvim is opened inside the notes directory
 		cond = function()
 			local notes_dir = vim.fn.expand("~/muistiinpanot/zettelkasten-md")
@@ -124,6 +124,7 @@ return {
 			{ "<leader>zs", "<cmd>ZkSearchTitle<cr>", desc = "Search notes" },
 			{ "<leader>zt", "<cmd>ZkSearchTags<cr>", desc = "Search tags" },
 			{ "<leader>zu", "<cmd>ZkUpdateTimestamp<cr>", desc = "Update timestamp" },
+			{ "<leader>zn", "<cmd>ZkNewNote<cr>", desc = "Create new note" },
 		},
 		config = function()
 			require("zk-notes").setup({

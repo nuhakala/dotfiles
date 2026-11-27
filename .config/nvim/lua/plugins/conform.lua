@@ -17,22 +17,27 @@ return {
 					cpp = { "clang_format" },
 					go = { "gofmt" },
 					yaml = { "yamlfmt" }, -- Global config in ~/.config/yamlfmt/.yamlfmt
-					markdown = { "prettier" },
+					markdown = { "zk_format" }, -- My formatter, check formatters below
 				},
 				formatters = {
 					clang_format = {
 						-- By default, use the linux kernel coding style
 						prepend_args = { "-style=file:/home/jaba/.vim/linux_kernel_coding_style.clang-format" },
 					},
+					zk_format = {
+						command = "zk-tool",
+						args = { "format" },
+						stdin = true,
+					},
 				},
 				default_format_opts = {
 					lsp_format = "fallback",
 					stop_after_first = true,
 					async = true,
-				}
+				},
 			})
 
-			vim.keymap.set({ "n", "v", "x" }, "<leader>z", function()
+			vim.keymap.set({ "n", "v", "x" }, "<leader>f", function()
 				conform.format({
 					lsp_format = "fallback",
 					stop_after_first = true,

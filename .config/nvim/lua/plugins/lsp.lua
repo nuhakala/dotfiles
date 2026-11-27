@@ -54,9 +54,6 @@ return {
 					set("n", "gs", vim.lsp.buf.signature_help, { desc = "Signature help", buffer = event.buf })
 					set("i", "<C-h>", vim.lsp.buf.signature_help, { desc = "Signature help", buffer = event.buf })
 					set("n", "<leader>rl", vim.lsp.buf.rename, { desc = "Rename", buffer = event.buf })
-					set({ "n", "x" }, "<F3>", function()
-						vim.lsp.buf.format({ async = true })
-					end, { desc = "Format", buffer = event.buf })
 					set("n", "<F4>", vim.lsp.buf.code_action, { desc = "Code action", buffer = event.buf })
 					-- These are set in trouble
 					set("n", "gd", vim.lsp.buf.definition, { desc = "Definitions", buffer = event.buf })
